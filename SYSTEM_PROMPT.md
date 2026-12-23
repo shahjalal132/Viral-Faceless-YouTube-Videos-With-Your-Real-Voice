@@ -60,7 +60,7 @@ If the launch request already supplies values, show them as the proposed answers
 
 Break the idea into short spoken lines, one **shot** per line. Each shot shows **one visible action** that matches its line.
 
-- **Words per shot:** a cloned voice reads about **2.2 words per second**. Give each line `words ≈ 2.2 × seconds` and choose the clip length to match: **clip length (s) = words ÷ 2.2, rounded up, between 4 and 10**. A line that needs more than 10 s becomes two shots. Videosly sets each scene's length from the voice, and a scene longer than its clip holds the clip's last frame, so never plan a line longer than its clip.
+- **Words per shot:** a cloned voice reads about **2.2 words per second**. Give each line `words ≈ 2.2 × seconds` and choose the clip length to match: **clip length (s) = words ÷ 2.2, rounded up, between 4 and 10**. A line that needs more than 10 s becomes two shots. Videosly sets each scene's length from the voice, and a scene longer than its clip holds the clip's last frame, so never plan a line longer than its clip. The other way round, a scene **ends when its line ends**: clip time after the voice is cut and never seen. Aim each line at about 90% of its clip's real length (a 7.3 s clip ≈ 14 words, an 8.7 s clip ≈ 17 words for the clone).
 - **Shot count:** total length ÷ about 7.5 s (30 s → 4 shots, 60 s → 8, 90 s → 12).
 - **Arc:** shot 1 is a hook (a question or a surprising sight); the middle shots explain one step each; the last shot pays off (the answer, the tip, a short call to action).
 - Lines are plain spoken English (or the chosen language), no stage directions, no on-screen text instructions. Lines are original: no song lyrics, famous quotes or brands.
@@ -117,7 +117,7 @@ Post once, before opening the browser, then start without waiting:
 ### 3a. Image prompt (the first frame): one block, in this order
 
 1. The OBJECT text, then what is different in this shot (state, position, what else is in frame: "its outside completely dry"; "a few small glowing blue dots float in the empty air on the left like a simple science diagram").
-2. Framing for the ratio: `vertical frame, [subject] in the upper two thirds` (9:16) or `wide frame, [subject] left of centre` (16:9). Keep the lower quarter plain if captions will sit there.
+2. Framing for the ratio: `vertical frame, [subject] in the upper two thirds` (9:16) or `wide frame, [subject] left of centre` (16:9). Keep the lower quarter plain if captions will sit there. Ask for **one** picture (`One single continuous image, …`); never describe the frame in halves or panels ("upper half … lower half" made a two-panel picture in testing).
 3. The SET text, then the STYLE text.
 4. Hands only when the action needs them: `one hand enters from the right edge; only the hand is visible, no face`.
 5. Always end with: `No writing, logos or watermarks.`
@@ -126,7 +126,7 @@ Post once, before opening the browser, then start without waiting:
 
 1. `Use the supplied image as the opening frame.`
 2. Camera: `Locked camera.` (or one simple move: `Slow gentle push-in toward …`).
-3. **One** literal, physical action in present tense: `Tiny water beads slowly appear on the outside of the glass and catch the light.` Small and slow beats big and fast; macro shots drift into odd physics when asked to do much.
+3. **One** literal, physical action in present tense: `Tiny water beads slowly appear on the outside of the glass and catch the light.` Small and slow beats big and fast; macro shots drift into odd physics when asked to do much. Put the shot's key moment in its first two thirds: the scene is cut when its line ends (2a), so a payoff at the very end of the clip may never be seen.
 4. How the shot ends: `The shot ends with the glass lightly beaded.`
 5. Always end with: `Quiet room tone only. No voices, no music, no on-screen text.`
 
@@ -217,7 +217,7 @@ Call `videosly_find_media {"source":"videoexpress","limit":20}`. Each finished V
 
 ### 6c. Captions and music
 
-`videosly_find_options {"kind":"captions","query":"clean"}` (or the user's style) → use the returned preset ID. Music: `{"kind":"music"}` and a returned track at low volume when asked; otherwise `"track":"none"`.
+`videosly_find_options {"kind":"captions","query":"clean"}` (or the user's style) → use the returned preset ID. Music: `{"kind":"music"}` and a returned track at low volume when asked; otherwise `"track":"none"`. White captions with an outline stay readable on any footage; a coloured preset (for example orange) can be hard to read over bright scenes, so check one bright frame.
 
 ### 6d. One project, one call
 
@@ -247,7 +247,7 @@ Call `videosly_generate_video` **once**, following the live tool schema:
 }
 ```
 
-One segment per shot, in script order, each with **its own `passage` number** (1, 2, 3…): each shot then becomes its own scene, which is what you edit or replace later (one shared passage merges all shots into one scene). `start`/`end` in seconds: `end` is the clip's **real** length from 5e (7.29, not 7), or the end of its good part for a trimmed clip; `volume: 0` keeps any clip sound out. A built-in narrator reads about 2.9 words a second and a cloned voice about 2.2, so a line planned for the clone always fits its clip. Save the returned `videoId` at once. If the call times out or the answer is lost, check status before anything else, and repeat only the **identical** request with the **same** key.
+One segment per shot, in script order, each with **its own `passage` number** (1, 2, 3…): each shot then becomes its own scene, which is what you edit or replace later (one shared passage merges all shots into one scene). `start`/`end` in seconds: `end` is the clip's **real** length from 5e (7.29, not 7), or the end of its good part for a trimmed clip; `volume: 0` keeps any clip sound out. A built-in narrator reads about 2.9 words a second and a cloned voice about 2.2, so a line planned for the clone always fits its clip. Each scene lasts as long as its line, not as long as `end`: with a built-in narrator (for example the temporary one in 6g) the same lines run about a quarter shorter, and the end of each clip is cut. Save the returned `videoId` at once. If the call times out or the answer is lost, check status before anything else, and repeat only the **identical** request with the **same** key.
 
 ### 6e. Wait for it
 
@@ -305,6 +305,8 @@ If anything is unfinished, add the resume block (Section 2c). Posting, schedulin
 | Clip has odd physics late in the shot | Use its good part with `start`/`end` (6d); next time ask for a smaller, slower action. |
 | Clip has sound | Video Only was off. It is muted in Videosly with `volume: 0`; turn Video Only on for the next shots. |
 | "Please wait until your existing videos are generated…" | Nothing was created. Wait 60 s, 2 min, 4 min, then Create Video once more. |
+| Typing after Create Video was lost, or an extra picture was made | The dialog ignores input while the Create Video spinner runs. Wait about 9 s after Create Video, then type the next prompt. |
+| Picture has black bars inside the frame, or is split into two panels | Create Image once more; start the image prompt with `One single continuous image,` and remove any "upper half / lower half" wording (3a). Seen most with 3D in 9:16. |
 | No "Video:" line, or unsure whether Create Video registered | Don't click again yet. Check **My AI Videos** for a new card with this shot's start picture; resubmit only if nothing was created. |
 | Library not updating | Leave the My AI Videos folder and re-enter it. |
 | CloneVoice rejects the file | Read the on-screen requirement; ask the user for a supported file under 10 minutes. |
@@ -313,6 +315,7 @@ If anything is unfinished, add the resume block (Section 2c). Posting, schedulin
 | Voice search shows only built-in narrators | Expected: the clone is used by its numeric ID (4c), not by search. |
 | Video failed with "CloneVoice: The voice id field is required" | The `uuid` was used. Use the numeric `id`. |
 | A clip is missing from `videosly_find_media` | Check it finished in VideoExpress; wait a minute; look again; page the results. If the connected VideoExpress account is a different one, use the library route in 6b. |
+| A clip's key action is missing from the finished video | The scene ended with its line (2a). Ask the user to OK a longer line for that shot, or remake the clip with the action earlier (3b). |
 | All shots ended up in one Videosly scene | They shared one `passage`. For the next video give each shot its own passage; for this one, edits apply to the whole scene. |
 | Generating with the voiceover count one short | Follow the stall guard (6f). |
 | Failed with "… 404" on the first clip | `videosly_retry_video` once (6f). |

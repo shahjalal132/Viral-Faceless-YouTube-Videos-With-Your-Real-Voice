@@ -32,6 +32,18 @@ Findings that changed the prompt:
 
 Findings that changed the prompt: give each shot its own passage so it is its own scene; set `end` to the clip's real length; a built-in narrator reads about 2.9 words a second (the clone about 2.2), so lines planned for the clone fit their clips; if the connected VideoExpress account can't list the clips, the library route works the same way. An MP4 rendered on its own once each video was ready.
 
+### 3D emotional films (2026-12-23)
+
+Clips with Image Type 3D, two fixed character texts per film typed into every prompt (Consistent Character off), built-in narrators.
+
+| Film | Ratio | Shots | Result |
+|---|---|---|---|
+| The 3 Signs He's Already Gone | 9:16 | 4 | 29.8 s; narration word for word; clean captions, no music |
+| Why the Person Who Cheated Feels Guilty Too | 9:16 | 6 | 29.2 s from 48.1 s of clips; narration word for word; white captions, soft music |
+| Why Jealousy Feels Like Love (But Isn't) | 16:9 | 6 | 39.8 s from 46.6 s of clips; narration word for word; orange captions, piano music; the last shot's payoff (a bird flying out) was cut |
+
+All 16 clips usable; the characters stayed the same across shots from the fixed texts alone. Findings that changed the prompt: a scene ends when its line ends, so lines fill about 90% of their clip and the key moment goes early; ask for one continuous picture and never describe halves (two 9:16 pictures came back with black bars, one as two panels); wait about 9 s after Create Video before typing; coloured captions can fade on bright scenes.
+
 ## End-to-end test of the previous version (2026-12-04), 0.3.1
 
 Cloned voice in CloneVoice, private silent VideoExpress clips, and Videosly generation with connected `ve:` clips and `look.voice: "clonevoice:<numeric id>"`: one narrated, captioned project in the cloned voice, polling with `videosly_get_video`, and an MP4 that rendered on its own when the video was ready. The same tests found the `uuid` failure, the milliseconds `durationSec`, the two stall patterns and the 404 retry that the stall guard covers.

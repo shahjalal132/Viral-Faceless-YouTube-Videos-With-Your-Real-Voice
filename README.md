@@ -1,10 +1,10 @@
-# Viral Faceless YouTube Videos With Your Real Voice (v4.0.0-rc1)
+# Viral Faceless YouTube Videos With Your Real Voice (v4.0.0-rc2)
 
 **Faceless Your-Voice Video Producer** for VideoExpress 4.0. Give your AI one recording of your voice and one idea. It clones your voice in CloneVoice, makes one silent clip per line in VideoExpress, and puts them together in Videosly with captions, narrated in your own voice. You get an editable Videosly video you can change before exporting.
 
 - Default: about 30 s, vertical 9:16, captions on, no music. 15–90 s, or landscape 16:9, on request.
 - One standalone prompt: [`SYSTEM_PROMPT.md`](SYSTEM_PROMPT.md). Everything below its line is the whole workflow.
-- Status: release candidate. Clips were made on VideoExpress 4.0 before release and assembled in Videosly for two films, 9:16 and 16:9 (see [docs/tested-run.md](docs/tested-run.md)). The cloned voice inside Videosly comes from the end-to-end test of the previous version.
+- Status: release candidate. Clips were made on VideoExpress 4.0 before release and assembled in Videosly for five films, 9:16 and 16:9, photorealistic and 3D (see [docs/tested-run.md](docs/tested-run.md)). The cloned voice inside Videosly comes from the end-to-end test of the previous version.
 
 ## What you need
 

@@ -15,9 +15,9 @@ Path: https://app.videoexpress.ai/ → **Create with AI** → **Create Video Fro
 | Video Only (No Sound) | on | clips come out with no sound track |
 | Manual Video Length, sec | the shot's length (3–10) | keeps its last value; use Arrow keys if dragging misses |
 
-Per shot: paste the image prompt → untick the image enhancer → **Create Image** once (one picture, shown in the slider at the top) → picture check → paste the video prompt → set the length → check gallery off and Video Only on → **Create Video** once → record **Video: <id>** from the bottom of the dialog.
+Per shot: paste the image prompt → untick the image enhancer → **Create Image** once (one picture, shown in the slider at the top) → picture check → paste the video prompt → set the length → check gallery off and Video Only on → **Create Video** once → record **Video: <id>** from the bottom of the dialog. Wait about 9 s before typing the next prompt: the dialog ignores input while the Create Video spinner runs.
 
-Picture check: hero matches the OBJECT text and shot 1; ratio and framing right; no writing, logo, watermark or face.
+Picture check: hero matches the OBJECT text and shot 1; ratio and framing right, one continuous picture with no black bars or panels (start the prompt with `One single continuous image,`; never "upper half / lower half"); no writing, logo, watermark or face.
 
 Clips: **Media Library → My AI Videos**, newest first; the thumbnail is the start picture; the label is a rewritten prompt ("Starting from the opening frame…"). Match by start picture, order and Video ID (right-click → **Details**). Real length runs about 0.3–0.7 s over the asked length: 7 → ~7.3 s, 8 → ~8.7 s. Three or four jobs at a time were accepted in testing; "Please wait until your existing videos are generated…" means nothing was created: wait and try once more.
 

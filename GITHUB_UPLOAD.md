@@ -1,8 +1,8 @@
-# Putting v4.0.0-rc1 on GitHub
+# Putting v4.0.0-rc2 on GitHub
 
 Repo: https://github.com/shahjalal132/Viral-Faceless-YouTube-Videos-With-Your-Real-Voice
 
-This is the **Viral Faceless YouTube Videos With Your Real Voice** workflow (Faceless Your-Voice Video Producer) v4.0.0-rc1: a release candidate for VideoExpress 4.0, with clips made on a pre-release server and assembled in Videosly. It replaces the earlier community version 0.3.1.
+This is the **Viral Faceless YouTube Videos With Your Real Voice** workflow (Faceless Your-Voice Video Producer) v4.0.0-rc2: a release candidate for VideoExpress 4.0, with clips made on a pre-release server and assembled in Videosly. It replaces the earlier community version 0.3.1.
 
 `SYSTEM_PROMPT.md` is the whole workflow: everything below its line is pasted into a chat or onto the community page, and it loads nothing else. Edit that one file to change the workflow.
 
@@ -38,6 +38,6 @@ Viral-Faceless-YouTube-Videos-With-Your-Real-Voice/
 ## (b) Upload steps
 
 1. Review the diff against the current `main`.
-2. Commit with a message that names the version (`v4.0.0-rc1: ...`) and push to `main`.
+2. Commit with a message that names the version (`v4.0.0-rc2: ...`) and push to `main`.
 3. Test the full prompt (including Videosly) in a fresh chat on production once VideoExpress 4.0 is live.
 4. Add the thumbnail and fill the community page from `docs/community-entry.md`.

@@ -1,5 +1,13 @@
 # Changelog
 
+## v4.0.0-rc2 (2026-12-23)
+
+- **Scene length:** a Videosly scene ends when its line ends, so clip time after the voice is cut. Lines now aim at about 90% of their clip, and video prompts put the key moment in the first two thirds.
+- **One continuous picture:** image prompts ask for one picture and never describe halves or panels (black bars and a two-panel picture were seen with 3D in 9:16).
+- **Dialog timing:** wait about 9 s after Create Video before typing the next prompt.
+- **Captions:** coloured presets can fade on bright scenes; check one bright frame.
+- Tested with three 3D emotional films (two 9:16, one 16:9); see `docs/tested-run.md`.
+
 ## v4.0.0-rc1 (2026-12-23)
 
 Release candidate for VideoExpress 4.0. Replaces 0.3.1.
